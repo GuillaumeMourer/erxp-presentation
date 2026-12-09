@@ -398,7 +398,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
     <span class="tag">Node.js · React</span>
     <span class="tag">Python (ODBC, cache sémantique)</span>
     <span class="tag">API ou modèle local</span>
-    <span class="tag">Un seul fichier de configuration</span>
+    <span class="tag">Configuration centralisée</span>
   </div>
 </div>
 
@@ -416,12 +416,12 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
     <span class="b">Base de l'ERP</span>
   </div>
   <div class="steps">
-    <div class="step"><span class="n">1</span><div><h3>Cache exact <span class="lat">≈ 1 ms</span></h3><p>Les questions récentes sont gardées en mémoire. Une question déjà posée reprend sa requête sans solliciter personne ; les données, elles, sont relues à chaque fois.</p></div></div>
-    <div class="step"><span class="n">2</span><div><h3>Cache sémantique <span class="lat">≈ 0,1 à 0,7 s</span></h3><p>Si la formulation diffère, la question est comparée par similarité aux questions déjà validées. Une proche voisine réutilise sa requête, adaptée aux valeurs de la nouvelle question quand c'est prévu (numéro d'OF, article, client…). Les réponses signalées comme fausses en sont exclues.</p></div></div>
-    <div class="step"><span class="n">3</span><div><h3>Contexte <span class="lat">RAG</span></h3><p>Une recherche sémantique sur la structure de la base et sur vos notes métier sélectionne ce qui sert à la question : quelques tables, leurs colonnes, vos définitions. Le modèle ne reçoit jamais tout le schéma. Les détails de découpage, d'index et de seuils font partie du savoir-faire de la mise en place.</p></div></div>
-    <div class="step"><span class="n">4</span><div><h3>Écriture de la requête <span class="lat">2 à 3 s</span></h3><p>Un modèle de langage reçoit la question, ce contexte, la date du jour et l'historique récent, avec les règles de syntaxe de la base cible. Il ne renvoie qu'une requête SELECT. Température 0 : une même question donne la même requête.</p></div></div>
-    <div class="step"><span class="n">5</span><div><h3>Exécution par le serveur, jamais par le modèle</h3><p>L'API contrôle que la requête est une lecture seule (un seul ordre SELECT, aucun mot-clé d'écriture) puis l'exécute via le connecteur. Si la base la refuse ou ne renvoie rien, elle est reprise une fois avec un modèle plus puissant, en lui donnant le message d'erreur.</p></div></div>
-    <div class="step"><span class="n">6</span><div><h3>Mise en forme</h3><p>Tableau, graphique choisi selon la forme des données, commentaire d'une phrase produit en arrière-plan, puis enregistrement de la requête dans le cache pour la prochaine fois.</p></div></div>
+    <div class="step"><span class="n">1</span><div><h3>Cache exact <span class="lat">≈ 1 ms</span></h3><p>Une question déjà posée est reconnue et reprend sa requête sans solliciter personne ; les données, elles, sont relues à chaque fois.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h3>Cache sémantique <span class="lat">≈ 0,1 à 0,7 s</span></h3><p>Si la formulation diffère, la question est rapprochée par similarité de celles déjà validées et réutilise leur requête.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h3>Contexte <span class="lat">RAG</span></h3><p>Une recherche sémantique ne retient que les éléments utiles à la question. Le modèle ne reçoit jamais toute la base.</p></div></div>
+    <div class="step"><span class="n">4</span><div><h3>Écriture de la requête <span class="lat">2 à 3 s</span></h3><p>Un modèle de langage rédige la requête à partir de la question, de ce contexte et de l'historique récent. Il ne renvoie qu'une requête de lecture (SELECT).</p></div></div>
+    <div class="step"><span class="n">5</span><div><h3>Exécution par le serveur, jamais par le modèle</h3><p>L'API contrôle que la requête est une lecture seule (un seul ordre SELECT, aucun mot-clé d'écriture) puis l'exécute via le connecteur. En cas d'erreur ou de résultat vide, elle est reprise automatiquement.</p></div></div>
+    <div class="step"><span class="n">6</span><div><h3>Mise en forme</h3><p>Tableau, graphique adapté à la forme des données et commentaire d'une phrase.</p></div></div>
   </div>
   <p class="lead" style="font-size:14px;">Les durées sont celles mesurées sur une base de test d'environ 12 000 commandes. Une question qui a besoin d'une reprise prend plutôt 5 à 10 s. Un <strong>agent</strong> (modèle qui explore la base de lui-même) reste possible en dernier recours, mais il est désactivé par défaut : le chemin direct est plus rapide et plus sobre.</p>
 </section>
@@ -434,7 +434,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
   <p class="lead">ERxP parle à un modèle par une interface <strong>compatible OpenAI</strong> (chat completions). Il suffit donc de changer l'adresse, la clé et les noms de modèles dans la configuration.</p>
   <table class="t">
     <tr><th>Mode</th><th>Configuration</th><th>À savoir</th></tr>
-    <tr><td>API en ligne</td><td>url du fournisseur (ex. OpenRouter), <code>cle</code> (token), deux modèles : un rapide, un plus puissant pour la reprise</td><td>Appel aux derniers modèles, par liaison chiffrée. Aujourd'hui : Claude Haiku 5.5 pour écrire les requêtes et les commentaires, Claude Sonnet 5.5 pour la reprise. La question et les éléments nécessaires à sa compréhension partent chez le fournisseur.</td></tr>
+    <tr><td>API en ligne</td><td>url du fournisseur (ex. OpenRouter), <code>cle</code> (token), un modèle rapide et un plus puissant en renfort</td><td>Appel aux derniers modèles, par liaison chiffrée. Aujourd'hui : Claude Haiku 5.5 pour écrire les requêtes et les commentaires, Claude Sonnet 5.5 pour la reprise. La question et les éléments nécessaires à sa compréhension partent chez le fournisseur.</td></tr>
     <tr><td>Modèle local</td><td>url d'un serveur local (Ollama, LM Studio, vLLM…), noms de modèles installés, pas de clé</td><td>Possible selon le matériel disponible : rien ne quitte vos machines. La qualité des requêtes dépend du modèle et du matériel, et se mesure sur vos questions avant de s'engager.</td></tr>
   </table>
   <div class="honnete"><strong>Banc d'essai prévu</strong> : rejouer le même jeu de questions types sur plusieurs modèles (en ligne et locaux), et comparer taux de requêtes valides, temps de réponse et coût. Ce banc permet de proposer les deux options en connaissance de cause.</div>
@@ -449,13 +449,13 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
   <ul style="color:var(--fg2);font-size:14px;line-height:1.7;max-width:760px;margin:0 0 18px;padding-left:20px;">
     <li><strong>Où tourne le pilote</strong> : sur le serveur ERxP, ou sur la machine qui héberge la base, atteinte par SSH (cas d'une base sous Windows pilotée depuis un serveur Linux ou macOS).</li>
     <li><strong>Lecture seule</strong> : contrôlée côté serveur (voir plus bas). Un compte de base en lecture seule reste la bonne pratique.</li>
-    <li><strong>Syntaxe</strong> : chaque base a ses particularités (limitation du nombre de lignes, dates, concaténation). Elles sont décrites dans un jeu de règles par type de base, fourni au modèle avec chaque question.</li>
+    <li><strong>Syntaxe</strong> : chaque base a ses particularités (limitation du nombre de lignes, dates, concaténation), prises en charge par le connecteur.</li>
   </ul>
   <table class="t">
     <tr><th>Base</th><th>Accès</th><th>État</th></tr>
     <tr><td>SQL Anywhere 17</td><td>ODBC (pilote SAP), via SSH</td><td><span class="etat ok">en usage</span> 48 questions types rejouées sur une base réelle d'ERP de production : toutes exécutées sans erreur</td></tr>
     <tr><td>SQLite</td><td>connecteur dédié</td><td><span class="etat ok">en usage</span> base de démonstration</td></tr>
-    <tr><td>SQL Server, PostgreSQL, MySQL, Oracle…</td><td>ODBC</td><td><span class="etat cours">à qualifier</span> la liaison ODBC est la même ; il reste à écrire les règles de syntaxe et à rejouer les questions types</td></tr>
+    <tr><td>SQL Server, PostgreSQL, MySQL, Oracle…</td><td>ODBC</td><td><span class="etat cours">à qualifier</span> la liaison ODBC est la même ; il reste à adapter la syntaxe et à rejouer les questions types</td></tr>
   </table>
 </section>
 
@@ -463,29 +463,9 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
 
 <section>
   <span class="label">Configuration</span>
-  <h2>Un seul fichier</h2>
-  <p class="lead">Tout ce qui varie d'une installation à l'autre (type de base, chaîne de connexion, clés d'API, serveur d'e-mail) se trouve dans <strong>un fichier unique, <code>erxp.config.json</code></strong>. Il n'est jamais versionné ni servi par l'application, et il est relu à chaud quand il change. Exemple, avec des valeurs fictives :</p>
-<pre class="cfg">{
-  "bases": {
-    "sqlanywhere": {
-      "dialecte": "sqlanywhere",
-      "odbc": {
-        "connexion": "DRIVER={SQL Anywhere 17};UID=...;PWD=...;HOST=serveur:2638",
-        "pilote": "SQL Anywhere 17"
-      },
-      "ssh": { "hote": "192.168.1.20", "utilisateur": "erxp" }
-    }
-  },
-  "llm": {
-    "url": "https://openrouter.ai/api/v1/chat/completions",
-    "cle": "sk-...",
-    "modeles": ["anthropic/claude-haiku-4.5", "anthropic/claude-sonnet-4.5"],
-    "commentaire": true
-  },
-  "agent": { "actif": false },
-  "smtp": { "hote": "smtp.exemple.fr", "port": 465, "utilisateur": "...", "destinataires": "@exemple.fr" }
-}</pre>
-  <p class="lead" style="font-size:14px;">Pour un modèle local, <code>llm.url</code> pointe vers le serveur local et <code>cle</code> reste vide. Pour que rien ne sorte, on ajoute <code>"commentaire": false</code>.</p>
+  <h2>Une seule configuration</h2>
+  <p class="lead">Tout ce qui varie d'une installation à l'autre est réuni au même endroit : le type de base et sa chaîne de connexion, l'adresse et la clé du modèle de langage (ou l'adresse d'un modèle local), le serveur d'e-mail. Elle n'est jamais exposée par l'application et se relit à chaud quand elle change : changer de base, de modèle ou de fournisseur ne demande aucun développement.</p>
+  <p class="lead" style="font-size:14px;">Pour un modèle local, l'adresse du modèle pointe vers le serveur local et aucune clé n'est nécessaire. Pour que rien ne sorte, on désactive aussi le commentaire sous la réponse.</p>
 </section>
 
 <hr>
@@ -496,7 +476,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
   <div class="features" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr));">
     <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,.12);">🔒</div><h3>Lecture seule</h3><p>Un seul ordre SELECT, aucun mot-clé d'écriture, vérifié par le serveur avant exécution. Seule exception : de petits libellés autorisés colonne par colonne, avec confirmation (base de démonstration).</p></div>
     <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,.12);">👁️</div><h3>Rien de caché</h3><p>La requête exécutée est affichée sous chaque réponse.</p></div>
-    <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,.12);">🔑</div><h3>Accès protégé</h3><p>Connexion avec les identifiants de la base pour les données sensibles ; liste blanche des destinataires d'e-mails ; fichier de configuration jamais servi.</p></div>
+    <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,.12);">🔑</div><h3>Accès protégé</h3><p>Connexion avec les identifiants de la base pour les données sensibles ; liste blanche des destinataires d'e-mails ; configuration jamais exposée.</p></div>
     <div class="feat"><div class="feat-icon" style="background:rgba(245,158,11,.12);">📤</div><h3>Ce qui sort</h3><p>Avec un modèle en ligne : la question et les éléments nécessaires à sa compréhension. Pour le commentaire : un extrait du résultat (désactivable). Les données complètes ne partent pas.</p></div>
     <div class="feat"><div class="feat-icon" style="background:rgba(245,158,11,.12);">🏠</div><h3>Tout en local</h3><p>Possible selon le matériel disponible : avec un modèle local et le commentaire désactivé, rien ne quitte vos machines.</p></div>
     <div class="feat"><div class="feat-icon" style="background:rgba(37,99,235,.12);">🧰</div><h3>Déploiement et accès</h3><p>Application web adaptative (Node.js, React) et deux petits services Python pour le cache sémantique. Sur un serveur de votre réseau ; accès depuis PC, tablette et téléphone, au bureau ou à distance par VPN ou publication sécurisée.</p></div>
@@ -510,7 +490,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
   <h2>Ce qui reste à faire</h2>
   <ul style="color:var(--fg2);font-size:14px;line-height:1.75;max-width:760px;margin:0;padding-left:20px;">
     <li>Valider des modèles locaux sur un jeu de questions réelles (précision, temps, matériel nécessaire).</li>
-    <li>Qualifier chaque nouvelle base : règles de syntaxe, questions types, notes métier.</li>
+    <li>Qualifier chaque nouvelle base : syntaxe, questions types, notes métier.</li>
     <li>Questions enchaînées (« et pour l'an dernier ? ») : prises en compte grâce à l'historique de la conversation, à valider plus en détail.</li>
     <li>Un modèle peut se tromper sur une question ambiguë : d'où la requête visible, le pouce vers le bas et la correction partagée.</li>
   </ul>
