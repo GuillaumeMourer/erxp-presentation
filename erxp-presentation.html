@@ -343,6 +343,15 @@ dialog.zoom img { display: block; max-width: 96vw; height: auto; cursor: zoom-ou
 .hbar i { display: block; height: 12px; background: var(--accent); border-radius: 0 3px 3px 0; }
 .hbar b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+.pie-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:14px}
+.pie{width:132px;height:132px;border-radius:50%;flex:none;position:relative}
+.pie::after{content:"";position:absolute;inset:34px;border-radius:50%;background:var(--bg2,var(--bg))}
+.pie-leg{flex:1;min-width:200px;display:grid;gap:5px;font-size:12px}
+.pie-leg div{display:flex;align-items:center;gap:8px}
+.pie-leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.pie-leg span{flex:1;color:var(--fg2)}
+.pie-leg b{font-variant-numeric:tabular-nums;color:var(--fg)}
+
 /* ── Ajouts : pages séparées ── */
 .nav { max-width: 920px; margin: 0 auto; display: flex; gap: 18px; justify-content: flex-end; padding: 18px 0 0; font-size: 13px; }
 .nav a { color: var(--fg2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
@@ -1012,12 +1021,22 @@ function renderDemo(key) {
       </div>
       <div style="overflow-x:auto;"><table class="dtable"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>
       <div style="font-size:11px;color:var(--fg3);margin-top:6px;">${d.rows.length < d.total ? `${d.rows.length} premières lignes sur ${d.total}` : `${d.total} lignes`}</div>
-      ${bars(d)}
+      ${PIES.includes(key) ? pie(d) : bars(d)}
       <div class="demo-hint">${d.hint}</div>
     </div>`;
   }, 700);
 }
 
+
+const PIES = ['impayes', 'silencieux', 'podium', 'dormant'];
+const PIE_COULEURS = ['#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444'];
+function pie(d) {
+  const col = d.cols[d.val], tot = d.rows.reduce((a, r) => a + r[d.val], 0);
+  let cum = 0;
+  const arcs = d.rows.map((r, i) => { const a = cum / tot * 360; cum += r[d.val]; return `${PIE_COULEURS[i % 6]} ${a}deg ${cum / tot * 360}deg`; }).join(',');
+  const leg = d.rows.map((r, i) => `<div><i style="background:${PIE_COULEURS[i % 6]}"></i><span>${cell(r[0], d.cols[0])}</span><b>${Math.round(100 * r[d.val] / tot)} %</b></div>`).join('');
+  return `<div class="demo-chart"><div style="font-size:11px;color:var(--fg3)">Répartition : ${col}${d.rows.length < d.total ? ' (lignes affichées)' : ''}</div><div class="pie-wrap"><div class="pie" style="background:conic-gradient(${arcs})"></div><div class="pie-leg">${leg}</div></div></div>`;
+}
 
 document.querySelectorAll('.dq').forEach(btn => {
   btn.addEventListener('click', () => {
