@@ -343,6 +343,11 @@ dialog.zoom img { display: block; max-width: 96vw; height: auto; cursor: zoom-ou
 .hbar i { display: block; height: 12px; background: var(--accent); border-radius: 0 3px 3px 0; }
 .hbar b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.rtab{font:inherit;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--bg2,#fff);color:var(--fg2);cursor:pointer}
+.rtab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rpan[hidden]{display:none}
+
 .pie-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:14px}
 .pie{width:132px;height:132px;border-radius:50%;flex:none;position:relative}
 .pie::after{content:"";position:absolute;inset:34px;border-radius:50%;background:var(--bg2,var(--bg))}
@@ -510,8 +515,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
     <div class="step"><span class="n">3</span><div><h3>Prévisualisez et exportez</h3><p>Aperçu plein écran avant envoi, puis PDF. L'en-tête et la palette de couleurs se règlent pour reprendre l'habillage de votre société.</p></div></div>
     <div class="step"><span class="n">4</span><div><h3>Programmez</h3><p>Fréquence, jour, destinataires : le rapport part tout seul avec les données du moment.</p></div></div>
   </div>
-  <figure class="fig"><img class="shot" src="images/captures/pc-rapport-daf.jpg" width="1400" height="1981" alt="Rapport pour la direction financière" loading="lazy" tabindex="0"><figcaption>Un rapport pour la direction financière, composé en quelques clics : quatre chiffres clés, deux courbes, un tableau, et un bloc libre pour la suite. Six mises en page au choix, couleurs par bloc.</figcaption></figure>
-  <figure class="fig etroit"><img class="shot" src="images/captures/rapport-pdf.jpg" width="1190" height="940" alt="PDF généré par ERxP" loading="lazy" tabindex="0"><figcaption>Le PDF obtenu (haut de la page).</figcaption></figure>
+  <div class="rtabs" role="tablist"><button type="button" role="tab" class="rtab on" data-r="daf">Direction / DAF</button><button type="button" role="tab" class="rtab" data-r="commercial">Commercial</button><button type="button" role="tab" class="rtab" data-r="production">Production</button></div>
+<div class="rpan" data-r="daf"><p class="lead" style="font-size:14px;margin:0 0 12px;">Un rapport pour la direction financière : quatre chiffres clés, deux courbes et le détail des impayés. Les requêtes ont été glissées dans les blocs avant l’aperçu.</p><figure class="fig"><img class="shot" src="images/captures/pc-rapport-daf.jpg" width="1400" height="1691" alt="Composition du rapport Direction / DAF" loading="lazy" tabindex="0"><figcaption>La composition : chaque bloc reçoit une requête, avec sa couleur et son type de graphique.</figcaption></figure><figure class="fig etroit"><img class="shot" src="images/captures/apercu-daf.jpg" width="744" height="878" alt="Rapport Direction / DAF obtenu" loading="lazy" tabindex="0"><figcaption>Le rapport obtenu, tel qu’il est prévisualisé avant envoi ou export.</figcaption></figure></div><div class="rpan" data-r="commercial" hidden><p class="lead" style="font-size:14px;margin:0 0 12px;">Un rapport pour le responsable commercial : chiffres clés, évolution du CA, poids des meilleurs clients et liste des clients à relancer. Les requêtes ont été glissées dans les blocs avant l’aperçu.</p><figure class="fig"><img class="shot" src="images/captures/pc-rapport-commercial.jpg" width="1400" height="1545" alt="Composition du rapport Commercial" loading="lazy" tabindex="0"><figcaption>La composition : chaque bloc reçoit une requête, avec sa couleur et son type de graphique.</figcaption></figure><figure class="fig etroit"><img class="shot" src="images/captures/apercu-commercial.jpg" width="744" height="733" alt="Rapport Commercial obtenu" loading="lazy" tabindex="0"><figcaption>Le rapport obtenu, tel qu’il est prévisualisé avant envoi ou export.</figcaption></figure></div><div class="rpan" data-r="production" hidden><p class="lead" style="font-size:14px;margin:0 0 12px;">Un rapport pour le responsable production : composants bloquants, coût de la non-qualité, production livrée à l’heure et OF en retard. Les requêtes ont été glissées dans les blocs avant l’aperçu.</p><figure class="fig"><img class="shot" src="images/captures/pc-rapport-production.jpg" width="1400" height="1691" alt="Composition du rapport Production" loading="lazy" tabindex="0"><figcaption>La composition : chaque bloc reçoit une requête, avec sa couleur et son type de graphique.</figcaption></figure><figure class="fig etroit"><img class="shot" src="images/captures/apercu-production.jpg" width="744" height="862" alt="Rapport Production obtenu" loading="lazy" tabindex="0"><figcaption>Le rapport obtenu, tel qu’il est prévisualisé avant envoi ou export.</figcaption></figure></div>
   <figure class="fig"><div class="pair"><img class="shot" src="images/captures/pc-automatiser.jpg" width="894" height="1150" alt="Réglages d'un rapport programmé" loading="lazy" tabindex="0"><img class="shot tel" src="images/captures/tel-apercu.jpg" width="600" height="1299" alt="Aperçu du rapport sur téléphone" loading="lazy" tabindex="0"></div><figcaption>Programmation (titre, fréquence, destinataires) et aperçu sur téléphone. L'envoi par e-mail demande un serveur d'envoi, à renseigner dans la configuration.</figcaption></figure>
 </section>
 
@@ -1037,6 +1042,11 @@ function pie(d) {
   const leg = d.rows.map((r, i) => `<div><i style="background:${PIE_COULEURS[i % 6]}"></i><span>${cell(r[0], d.cols[0])}</span><b>${Math.round(100 * r[d.val] / tot)} %</b></div>`).join('');
   return `<div class="demo-chart"><div style="font-size:11px;color:var(--fg3)">Répartition : ${col}${d.rows.length < d.total ? ' (lignes affichées)' : ''}</div><div class="pie-wrap"><div class="pie" style="background:conic-gradient(${arcs})"></div><div class="pie-leg">${leg}</div></div></div>`;
 }
+
+document.querySelectorAll('.rtab').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.rtab').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.rpan').forEach(p => { p.hidden = p.dataset.r !== b.dataset.r; });
+}));
 
 document.querySelectorAll('.dq').forEach(btn => {
   btn.addEventListener('click', () => {
