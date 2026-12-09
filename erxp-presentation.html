@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ERxP — Assistant conversationnel ERP</title>
+<meta name="description" content="Posez vos questions à votre ERP en français : tableaux, graphiques, rapports PDF programmés. Sans migration, sur la base existante.">
+<meta property="og:title" content="ERxP — Assistant conversationnel ERP">
+<meta property="og:description" content="Posez vos questions à votre ERP en français : tableaux, graphiques, rapports PDF programmés. Sans migration, sur la base existante.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ── Tokens ── */
+:root {
+  --bg:      #f4f7ff;
+  --bg2:     #ffffff;
+  --bg3:     #ebf0ff;
+  --surface: #ffffff;
+  --border:  rgba(60,110,220,.13);
+  --fg:      #0d1526;
+  --fg2:     #3a4f78;
+  --fg3:     #8ea0c0;
+  --accent:  #2563eb;
+  --accent2: #1a4fcc;
+  --green:   #16a34a;
+  --amber:   #d97706;
+  --purple:  #7c3aed;
+  --red:     #dc2626;
+  --mono:    'JetBrains Mono', monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:       #0b0f1a;
+    --bg2:      #131c2e;
+    --bg3:      #1a2640;
+    --surface:  #1e2d44;
+    --border:   rgba(100,130,180,.18);
+    --fg:       #e6ecf6;
+    --fg2:      #8fa4c8;
+    --fg3:      #4e6080;
+    --accent:   #4f8ef7;
+    --accent2:  #7eb3ff;
+    --green:    #34d399;
+    --amber:    #f59e0b;
+    --purple:   #a78bfa;
+    --red:      #f87171;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:       #0b0f1a;
+  --bg2:      #131c2e;
+  --bg3:      #1a2640;
+  --surface:  #1e2d44;
+  --border:   rgba(100,130,180,.18);
+  --fg:       #e6ecf6;
+  --fg2:      #8fa4c8;
+  --fg3:      #4e6080;
+  --accent:   #4f8ef7;
+  --accent2:  #7eb3ff;
+  --green:    #34d399;
+  --amber:    #f59e0b;
+  --purple:   #a78bfa;
+  --red:      #f87171;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left,0px));
+  padding-right: max(16px, env(safe-area-inset-right,0px));
+  padding-block: 0;
+}
+section { max-width: 920px; margin: 0 auto; padding: 0 0 68px; }
+
+/* ── Typography ── */
+.label {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: .14em; color: var(--accent); margin: 0 0 14px; display: block;
+}
+h2 { font-size: clamp(1.6rem,4vw,2rem); font-weight: 700; margin: 0 0 22px; letter-spacing: -.025em; text-wrap: balance; }
+h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; }
+
+/* ── Hero ── */
+.hero {
+  max-width: 920px; margin: 0 auto;
+  padding: clamp(60px,10vh,120px) 0 clamp(40px,6vh,72px);
+  display: flex; flex-direction: column; gap: 22px;
+}
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--green);
+  background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.25);
+  padding: 5px 12px; border-radius: 100px; width: fit-content;
+}
+.hero-pill::before { content:''; width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite; }
+.hero-title {
+  font-size: clamp(2.4rem,7vw,4.4rem); font-weight: 900;
+  line-height: 1.07; margin: 0; letter-spacing: -.03em; text-wrap: balance;
+}
+.hero-title em { font-style: normal; color: var(--accent); }
+.hero-sub { font-size: clamp(.95rem,2.5vw,1.1rem); color: var(--fg2); max-width: 560px; margin: 0; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--border); color: var(--fg3); }
+
+/* ── Stats ── */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+  gap: 1px; background: var(--border); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+}
+.stat { background: var(--bg2); padding: 20px 18px; display: flex; flex-direction: column; gap: 3px; }
+.stat-num { font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--fg); }
+.stat-num .u { font-size: 1rem; font-weight: 400; color: var(--fg3); margin-left: 2px; }
+.stat-label { font-size: 11px; color: var(--fg3); }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+/* ── Problem section ── */
+.problem-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 12px; }
+.problem-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px 20px;
+}
+.problem-icon { font-size: 26px; margin-bottom: 10px; }
+.problem-card h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+.problem-card p { font-size: 13px; color: var(--fg2); margin: 0; line-height: 1.55; }
+
+/* ── Demo section ── */
+.demo-queries { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.dq {
+  font-family: inherit;
+  background: var(--bg2); border: 1px solid var(--border);
+  color: var(--fg2); font-size: 12.5px; font-weight: 500;
+  padding: 8px 14px; border-radius: 100px; cursor: pointer;
+  transition: all .2s; white-space: nowrap;
+}
+.dq:hover { border-color: var(--accent); color: var(--accent2); }
+.dq.active { background: rgba(79,142,247,.12); border-color: var(--accent); color: var(--accent2); }
+
+.demo-output {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 14px; min-height: 180px; overflow: hidden;
+  position: relative; transition: min-height .3s;
+}
+.demo-chrome {
+  background: var(--bg3); padding: 9px 14px; display: flex; align-items: center; gap: 7px;
+  border-bottom: 1px solid var(--border);
+}
+.demo-dot { width:9px;height:9px;border-radius:50%;flex-shrink:0; }
+.d-r{background:#ff5f57;} .d-y{background:#febc2e;} .d-g{background:#28c840;}
+.demo-url {
+  flex:1; text-align:center; font-family:var(--mono); font-size:10px; color:var(--fg3);
+  background:var(--bg); border:1px solid var(--border); border-radius:5px;
+  padding:2px 10px; max-width:200px; margin:0 auto;
+}
+.demo-body { padding: 16px 18px; }
+.demo-thinking {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--fg3); font-size: 13px; padding: 32px 18px;
+}
+.demo-thinking span { display: inline-flex; gap: 4px; }
+.demo-thinking span i {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+  animation: bounce .8s ease-in-out infinite; display: inline-block;
+}
+.demo-thinking span i:nth-child(2) { animation-delay: .15s; }
+.demo-thinking span i:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-6px)} }
+.demo-result { animation: fadeIn .4s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.demo-hint {
+  font-size: 12px; color: var(--fg2);
+  background: rgba(245,158,11,.08); border-left: 2px solid var(--amber);
+  padding: 8px 12px; margin-top: 12px; border-radius: 0 6px 6px 0;
+}
+.dtable { width: 100%; border-collapse: collapse; font-size: 12px; overflow-x: auto; }
+.dtable th {
+  text-align: left; font-weight: 600; font-size: 10px; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--fg3); padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.dtable td { padding: 6px 10px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.dtable tr:last-child td { border-bottom: none; }
+.dtable tr:hover td { background: rgba(79,142,247,.04); }
+.cell-warn { color: var(--amber); font-weight: 600; }
+.cell-danger { color: var(--red); font-weight: 600; }
+.demo-chart { margin-top: 14px; }
+
+/* ── Pipeline ── */
+.pipeline-card {
+  background: #fff; border: 1px solid #e0e8f4;
+  border-radius: 20px; padding: 32px 24px 24px; overflow-x: auto;
+}
+@media (prefers-color-scheme: dark) {
+  .pipeline-card { background: var(--bg2); border-color: var(--border); }
+}
+:root[data-theme="dark"] .pipeline-card { background: var(--bg2); border-color: var(--border); }
+:root[data-theme="light"] .pipeline-card, :root:not([data-theme="dark"]) .pipeline-card { background: #fff; border-color: #e0e8f4; }
+.pipeline-svg { display: block; width: 100%; max-width: 820px; margin: 0 auto; height: auto; }
+.pipeline-steps { display: none; }
+.ps-step { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.ps-step:last-child { border-bottom: none; }
+.ps-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+}
+.ps-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.ps-desc { font-size: 12px; color: var(--fg2); }
+.ps-latency {
+  display: inline-block; margin-top: 4px;
+  font-family: var(--mono); font-size: 10px;
+  padding: 2px 8px; border-radius: 4px; font-weight: 600;
+}
+@media (max-width: 600px) {
+  .pipeline-desktop { display: none; }
+  .pipeline-steps { display: block; }
+}
+
+/* ── Screenshots ── */
+.shot-zoom { overflow: hidden; position: relative; }
+.shot-zoom img { display: block; width: 100%; }
+.shot-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+@media (max-width: 600px) { .shot-grid-2 { grid-template-columns: 1fr; } }
+.shot-feat { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.shot-feat-body { padding: 15px 16px; }
+.shot-feat-body h3 { font-size: 14px; font-weight: 600; margin: 0 0 4px; }
+.shot-feat-body p { font-size: 12px; color: var(--fg2); margin: 0; line-height: 1.5; }
+
+/* ── Cache ── */
+.cache-flow { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.cache-row { background: var(--bg2); padding: 15px 18px; display: flex; align-items: center; gap: 12px; }
+.cbadge { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .06em; padding: 3px 8px; border-radius: 5px; white-space: nowrap; flex-shrink: 0; }
+.b-fast { background: rgba(52,211,153,.12); color: var(--green); }
+.b-mid  { background: rgba(79,142,247,.12); color: var(--accent2); }
+.b-llm  { background: rgba(167,139,250,.12); color: var(--purple); }
+.c-label { font-size: 13px; font-weight: 500; }
+.c-desc  { font-size: 12px; color: var(--fg3); }
+.c-lat { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--fg3); white-space: nowrap; }
+
+/* ── Features ── */
+.features { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.feat { background: var(--bg2); padding: 24px 20px; display: flex; flex-direction: column; gap: 8px; }
+.feat-icon { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.feat h3 { font-size: 14px; font-weight: 600; margin: 0; }
+.feat p { font-size: 12px; color: var(--fg2); margin: 0; line-height: 1.5; }
+
+/* ── Code ── */
+.code-block { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; font-family: var(--mono); font-size: 12px; line-height: 1.65; overflow-x: auto; color: var(--fg2); }
+.kw { color: var(--accent2); } .str { color: var(--green); } .cmt { color: var(--fg3); }
+
+/* ── ROI grid ── */
+.roi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 28px; }
+.roi-item { background: var(--bg2); padding: 24px 22px; }
+.roi-num { font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+.roi-label { font-size: 12px; color: var(--fg2); line-height: 1.4; }
+
+/* ── Roadmap ── */
+.roadmap { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 28px; }
+.roadmap-step { background: var(--bg2); padding: 24px 20px; display: flex; flex-direction: column; gap: 8px; }
+.rm-num { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; display: inline-block; letter-spacing: .06em; }
+.rm-title { font-size: 14px; font-weight: 700; margin: 0; }
+.rm-desc { font-size: 12px; color: var(--fg2); line-height: 1.5; margin: 0; }
+.rm-badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+
+/* ── Quote block ── */
+.quote-block { border-left: 3px solid var(--accent); padding: 16px 22px; background: rgba(37,99,235,.04); border-radius: 0 12px 12px 0; }
+.quote-text { font-size: 15px; line-height: 1.7; color: var(--fg); font-style: italic; margin: 0 0 10px; }
+.quote-source { font-size: 11px; color: var(--fg3); font-family: var(--mono); }
+
+/* ── CTA ── */
+.cta-wrap {
+  background: linear-gradient(135deg, rgba(37,99,235,.08), rgba(124,58,237,.08));
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: clamp(32px,5vw,56px) clamp(24px,4vw,48px);
+  text-align: center;
+}
+.cta-wrap h2 { margin-bottom: 12px; }
+.cta-wrap p { color: var(--fg2); font-size: 15px; max-width: 52ch; margin: 0 auto 28px; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #fff;
+  padding: 13px 26px; border-radius: 10px; font-size: 14px; font-weight: 600;
+  text-decoration: none; transition: opacity .15s;
+}
+.btn-primary:hover { opacity: .85; }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--bg2); color: var(--accent);
+  border: 1.5px solid rgba(79,142,247,.4);
+  padding: 13px 26px; border-radius: 10px; font-size: 14px; font-weight: 600;
+  text-decoration: none; transition: border-color .15s;
+}
+.btn-outline:hover { border-color: var(--accent); }
+
+/* ── Footer ── */
+footer {
+  max-width: 920px; margin: 0 auto; padding: 22px 0 44px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+footer span { font-size: 12px; color: var(--fg3); }
+.dot { width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+@media (prefers-reduced-motion:reduce) { .dot,.demo-thinking span i,.hero-pill::before { animation:none; } }
+
+/* ── Captures ── */
+.fig { margin: 0 0 28px; min-width: 0; }
+.fig figcaption { font-size: 12.5px; color: var(--fg2); margin-top: 9px; line-height: 1.55; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; cursor: zoom-in; }
+.shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.duo { display: grid; grid-template-columns: minmax(0,1fr) 170px; gap: 14px; align-items: start; }
+.duo .shot { width: 100%; }
+.duo .tel { border-radius: 18px; }
+.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; align-items: start; }
+.pair .shot { width: 100%; }
+.fig.etroit .shot { max-width: min(420px, 100%); margin: 0 auto; }
+@media (max-width: 600px) {
+  .duo { grid-template-columns: 1fr; }
+  .duo .pc { display: none; }
+  .duo .tel { max-width: 300px; margin: 0 auto; }
+  .pair { grid-template-columns: 1fr; }
+  .metier > span:first-child { width: 100%; }
+}
+dialog.zoom { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; overflow: auto; }
+dialog.zoom::backdrop { background: rgba(8,12,24,.82); }
+dialog.zoom img { display: block; max-width: 96vw; height: auto; cursor: zoom-out; border-radius: 8px; }
+.metier { margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.metier > span { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--fg3); width: 128px; }
+.dq { white-space: normal; text-align: left; }
+.dtable .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hbar { display: grid; grid-template-columns: minmax(0,38%) minmax(0,1fr) auto; gap: 8px; align-items: center; font-size: 11.5px; color: var(--fg2); margin-top: 5px; }
+.hbar i { display: block; height: 12px; background: var(--accent); border-radius: 0 3px 3px 0; }
+.hbar b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ── Ajouts : pages séparées ── */
+.nav { max-width: 920px; margin: 0 auto; display: flex; gap: 18px; justify-content: flex-end; padding: 18px 0 0; font-size: 13px; }
+.nav a { color: var(--fg2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a.on { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.nav a:hover { color: var(--accent); }
+.lead { font-size: 15.5px; color: var(--fg2); line-height: 1.75; max-width: 720px; margin: 0 0 22px; }
+.lead strong { color: var(--fg); }
+.vs { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 12px; margin: 0 0 24px; }
+.vs > div { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+.vs h3 { margin: 0 0 10px; font-size: 14px; }
+.vs ol { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--fg2); line-height: 1.6; }
+.vs .bon { border-color: rgba(37,99,235,.45); background: rgba(37,99,235,.05); }
+.vs .bon p { margin: 0; font-size: 13.5px; color: var(--fg2); }
+.q { font-size: clamp(1.05rem,2.6vw,1.3rem); font-weight: 600; background: var(--bg2); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 0 0 18px; }
+.args { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 12px; }
+.arg { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+.arg h3 { display: flex; gap: 10px; align-items: baseline; margin: 0 0 6px; font-size: 14.5px; }
+.arg h3 b { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.arg p { margin: 0; font-size: 13.5px; color: var(--fg2); line-height: 1.55; }
+.etat { font-family: var(--mono); font-size: 9.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: middle; }
+.etat.ok { background: rgba(22,163,74,.12); color: var(--green); }
+.etat.cours { background: rgba(217,119,6,.12); color: var(--amber); }
+.steps { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--bg2); margin: 0 0 22px; }
+.step { display: flex; gap: 14px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+.step:last-child { border-bottom: 0; }
+.step .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(37,99,235,.12); color: var(--accent); font: 600 13px var(--mono); display: flex; align-items: center; justify-content: center; }
+.step h3 { margin: 0 0 2px; font-size: 14.5px; }
+.step p { margin: 0; font-size: 13.5px; color: var(--fg2); line-height: 1.55; }
+.lat { font: 600 10px var(--mono); padding: 2px 7px; border-radius: 5px; background: rgba(37,99,235,.1); color: var(--accent); margin-left: 8px; vertical-align: middle; white-space: nowrap; }
+pre.cfg { background: #0d1526; color: #d7e2ff; border-radius: 12px; padding: 16px 18px; font: 12px/1.6 var(--mono); overflow: auto; margin: 0 0 18px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0 18px; }
+.t th, .t td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.t th { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--fg3); font-weight: 500; }
+.t td:first-child { font-weight: 600; white-space: nowrap; }
+.honnete { background: var(--bg2); border: 1px solid var(--border); border-left: 4px solid var(--amber); border-radius: 10px; padding: 14px 18px; font-size: 13.5px; color: var(--fg2); line-height: 1.6; margin: 0 0 18px; }
+.honnete strong { color: var(--fg); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 22px; font-size: 12.5px; }
+.flow span.b { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-weight: 600; }
+.flow span.b.m { border-color: rgba(37,99,235,.5); color: var(--accent); }
+.flow span.a { color: var(--fg3); }
+.stat-num { font-size: clamp(1.4rem,4vw,2rem); }
+@media print { .nav { display: none; } section { padding-bottom: 28px; } figure, .arg, .step, .feat, .vs > div, .roadmap-step, .honnete, pre.cfg, tr { break-inside: avoid; } .hero { padding-top: 24px; } }
+</style>
+</head>
+<body>
+<nav class="nav"><a href="erxp-presentation.html" class="on">Présentation</a><a href="erxp-technique.html">Fonctionnement technique</a></nav>
+
+<div class="hero">
+  <span class="hero-pill">ERxP · Assistant conversationnel ERP</span>
+  <h1 class="hero-title">Votre ERP sait tout.<br><em>Posez-lui une question.</em></h1>
+  <p class="hero-sub">
+    ERxP s'ajoute à votre ERP. Vous écrivez votre question comme vous la diriez, il interroge votre base en direct et vous rend un tableau, un graphique ou un rapport. Sans migration, sans SQL, sans attendre un développement spécifique.
+  </p>
+  <div class="hero-tags">
+    <span class="tag">Votre base reste en place</span>
+    <span class="tag">PC, tablette, téléphone · accessible partout</span>
+    <span class="tag">Rapports PDF programmables</span>
+    <span class="tag">Personnalisable</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-num">0</span><span class="stat-label">migration de données</span></div>
+    <div class="stat"><span class="stat-num">0</span><span class="stat-label">SQL à connaître</span></div>
+    <div class="stat"><span class="stat-num">16</span><span class="stat-label">questions prêtes, 4 métiers</span></div>
+    <div class="stat"><span class="stat-num">~3 s</span><span class="stat-label">une question nouvelle ; instantané si déjà posée</span></div>
+  </div>
+  <figure class="fig"><div class="duo"><img class="shot pc" src="images/captures/pc-reponse.jpg" width="1400" height="761" alt="Réponse d'ERxP sur ordinateur" loading="lazy" tabindex="0"><img class="shot tel" src="images/captures/tel-reponse.jpg" width="600" height="1040" alt="Réponse d'ERxP sur téléphone" loading="lazy" tabindex="0"></div><figcaption>Une question en français, un commentaire, un tableau. Dates en français, montants en euros. Capture sur base de démonstration : données et entreprises fictives.</figcaption></figure>
+</div>
+
+<hr>
+
+<section>
+  <span class="label">Un exemple simple, et pourtant pénible</span>
+  <h2>Une question de direction, quinze minutes de travail</h2>
+  <p class="q">«&nbsp;Quels clients ont commandé pour plus de 15&nbsp;000&nbsp;€ en avril, ces 4 dernières années&nbsp;?&nbsp;»</p>
+  <div class="vs">
+    <div>
+      <h3>Avec les écrans d'un ERP</h3>
+      <ol>
+        <li>Ouvrir la liste des commandes, régler les filtres</li>
+        <li>Refaire la sélection pour avril de chaque année, quatre fois</li>
+        <li>Exporter vers un tableur</li>
+        <li>Additionner par client, trier, ne garder que les plus de 15 000 €</li>
+      </ol>
+    </div>
+    <div class="bon">
+      <h3>Avec ERxP</h3>
+      <p>Vous écrivez la question, telle quelle. Le tableau arrive en quelques secondes, trié, avec un commentaire sur ce qu'il montre. Le SQL exécuté reste consultable sous la réponse.</p>
+    </div>
+  </div>
+  <figure class="fig"><div class="duo"><img class="shot pc" src="images/captures/pc-avril.jpg" width="936" height="850" alt="Réponse à la question d'avril sur ordinateur" loading="lazy" tabindex="0"><img class="shot tel" src="images/captures/tel-avril.jpg" width="600" height="2000" alt="Réponse à la question d'avril sur téléphone" loading="lazy" tabindex="0"></div><figcaption>La réponse à cette question sur la base de démonstration : 29 clients, le tableau complet à un clic, puis le PDF ou le rapport programmé.</figcaption></figure>
+  <p style="font-size:12px;color:var(--fg3);margin:0;">Ordre d'idée : le temps dépend de l'ERP et de la personne. Ce qui ne change pas : il faut savoir où chercher, et recommencer à chaque nouvelle question.</p>
+</section>
+
+<hr>
+
+<section>
+  <span class="label">Pourquoi l'essayer</span>
+  <h2>Six raisons</h2>
+  <div class="args">
+    <div class="arg"><h3><b>1</b>Pas de migration, quelle que soit la base</h3><p>ERxP s'ajoute à côté de l'ERP et interroge la base existante, par ODBC ou par un connecteur dédié. Aucune donnée à reprendre, aucune bascule à planifier.</p></div>
+    <div class="arg"><h3><b>2</b>Rien à réapprendre</h3><p>Les équipes gardent leurs écrans pour saisir. Pour consulter, elles écrivent leur question comme elles la diraient.</p></div>
+    <div class="arg"><h3><b>3</b>Les questions imprévues aussi</h3><p>Un écran répond à ce qui a été prévu. Une question nouvelle n'attend pas la prochaine version.</p></div>
+    <div class="arg"><h3><b>4</b>Moins de développements spécifiques</h3><p>Un rapport complexe commandé à un intégrateur peut coûter de l'ordre de 3 000 €. Ici, il part d'une question.</p></div>
+    <div class="arg"><h3><b>5</b>Dans la poche</h3><p>La même application sur ordinateur, tablette et téléphone, accessible d'où vous êtes : en réunion, à l'atelier, chez un client.</p></div>
+    <div class="arg"><h3><b>6</b>Un risque limité</h3><p>La consultation ne modifie rien par défaut. Vous essayez sur quelques usages ; l'ERP continue de tourner comme avant.</p></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:1.05rem;">La confiance se vérifie</h3>
+  <ul style="color:var(--fg2);font-size:14px;line-height:1.7;max-width:720px;margin:0;padding-left:20px;">
+    <li>La requête exécutée est consultable sous chaque réponse : rien n'est caché.</li>
+    <li>ERxP lit la donnée là où elle est rangée, sans règle de gestion ajoutée entre la question et la base.</li>
+    <li>Une réponse douteuse se signale d'un pouce vers le bas ; elle n'est plus resservie tant qu'elle n'est pas traitée.</li>
+  </ul>
+</section>
+
+<hr>
+
+<section>
+  <span class="label">Ce que vous pouvez demander</span>
+  <h2>Des questions prêtes, par métier</h2>
+  <div class="metier"><span>Direction / DAF</span><button type="button" class="dq" data-key="ca">CA des 12 derniers mois</button><button type="button" class="dq" data-key="impayes">Impayés en retard</button></div>
+  <div class="metier"><span>Commercial</span><button type="button" class="dq" data-key="silencieux">Clients devenus silencieux</button><button type="button" class="dq" data-key="podium">Podium commerciaux</button></div>
+  <div class="metier"><span>Production</span><button type="button" class="dq" data-key="bloquants">Composants bloquants</button><button type="button" class="dq" data-key="of">OF en retard</button></div>
+  <div class="metier"><span>Achats &amp; Stock</span><button type="button" class="dq" data-key="fournisseurs">Fournisseurs en retard</button><button type="button" class="dq" data-key="dormant">Stock dormant</button></div>
+  <div class="demo-output" style="margin-top:16px;">
+    <div class="demo-chrome"><span class="demo-dot d-r"></span><span class="demo-dot d-y"></span><span class="demo-dot d-g"></span><span class="demo-url">ERxP · exemple</span></div>
+    <div class="demo-body" id="demo-body" aria-live="polite"></div>
+  </div>
+  <p style="font-size:12px;color:var(--fg3);margin:8px 0 28px;">Extraits de la base de démonstration. Données et entreprises fictives.</p>
+  <figure class="fig"><div class="duo"><img class="shot pc" src="images/captures/pc-accueil.jpg" width="1600" height="1028" alt="Accueil d'ERxP sur ordinateur" loading="lazy" tabindex="0"><img class="shot tel" src="images/captures/tel-accueil.jpg" width="600" height="1299" alt="Accueil d'ERxP sur téléphone" loading="lazy" tabindex="0"></div><figcaption>Les mêmes questions dans l'application : à droite sur ordinateur, derrière le bouton ★ sur téléphone. Vous pouvez aussi écrire la vôtre.</figcaption></figure>
+</section>
+
+<hr>
+
+<section>
+  <span class="label">Tous supports</span>
+  <h2>Sur ordinateur, tablette et téléphone, d'où vous êtes</h2>
+  <p class="lead">ERxP est une <strong>application web</strong> : rien à installer sur les postes. Un navigateur suffit, sur <strong>ordinateur, tablette ou téléphone</strong> (iPhone, Android, Windows, Mac), avec la même application et les mêmes fonctions. L'affichage s'adapte à la taille de l'écran, les tableaux comme les graphiques.</p>
+  <div class="args">
+    <div class="arg"><h3><b>PC</b>Au bureau</h3><p>Questions, tableaux, composition de rapports avec les requêtes types sous la main.</p></div>
+    <div class="arg"><h3><b>Tablette</b>En réunion, à l'atelier</h3><p>La réponse à la question qui vient d'être posée, sans retourner à son poste.</p></div>
+    <div class="arg"><h3><b>Mobile</b>Chez un client, en déplacement</h3><p>Une question, un graphique, le PDF à transmettre. Le code d'un OF ou d'un article ouvre sa fiche d'un toucher.</p></div>
+  </div>
+  <div class="honnete" style="margin-top:18px;"><strong>Accessible partout, selon votre choix.</strong> L'application s'installe sur un serveur de votre réseau : elle est joignable au bureau directement, et de l'extérieur par votre VPN ou par une publication sécurisée (connexion exigée) quand vous le décidez. Vos données restent sur votre serveur dans tous les cas.</div>
+  <figure class="fig"><div class="pair"><img class="shot tel" src="images/captures/tel-reponse.jpg" width="600" height="1040" alt="Réponse sur téléphone" loading="lazy" tabindex="0"><img class="shot tel" src="images/captures/tel-graphique.jpg" width="600" height="1299" alt="Graphique sur téléphone" loading="lazy" tabindex="0"></div><figcaption>Sur téléphone : la réponse, puis le graphique en un clic. Mêmes données, même application.</figcaption></figure>
+</section>
+
+<hr>
+
+<section>
+  <span class="label">Rapports</span>
+  <h2>Créer un rapport personnalisé, puis l'automatiser</h2>
+  <p class="lead">Un rapport ERxP se compose à partir de vos questions. <strong>Une question devient un bloc</strong> : chiffres clés, liste, graphique. Vous choisissez la mise en page, vous prévisualisez, vous exportez en PDF ou vous le programmez.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><h3>Posez la question</h3><p>Puis « Ajouter à un rapport » sous la réponse.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h3>Composez</h3><p>Glissez d'autres requêtes enregistrées dans les blocs, choisissez la mise en page (duo, chiffres clés, graphiques, suivi côte à côte) et le type de graphique.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h3>Prévisualisez et exportez</h3><p>Aperçu plein écran avant envoi, puis PDF. L'en-tête et la palette de couleurs se règlent pour reprendre l'habillage de votre société.</p></div></div>
+    <div class="step"><span class="n">4</span><div><h3>Programmez</h3><p>Fréquence, jour, destinataires : le rapport part tout seul avec les données du moment.</p></div></div>
+  </div>
+  <figure class="fig"><img class="shot" src="images/captures/pc-rapport-perso.jpg" width="1400" height="1100" alt="Composition d'un rapport personnalisé" loading="lazy" tabindex="0"><figcaption>Composition d'un rapport : la question d'avril devient un bloc, les requêtes types se glissent dans les autres blocs, six mises en page au choix.</figcaption></figure>
+  <figure class="fig etroit"><img class="shot" src="images/captures/rapport-pdf.jpg" width="1190" height="940" alt="PDF généré par ERxP" loading="lazy" tabindex="0"><figcaption>Le PDF obtenu (haut de la page).</figcaption></figure>
+  <figure class="fig"><div class="pair"><img class="shot" src="images/captures/pc-automatiser.jpg" width="894" height="1150" alt="Réglages d'un rapport programmé" loading="lazy" tabindex="0"><img class="shot tel" src="images/captures/tel-apercu.jpg" width="600" height="1299" alt="Aperçu du rapport sur téléphone" loading="lazy" tabindex="0"></div><figcaption>Programmation (titre, fréquence, destinataires) et aperçu sur téléphone. L'envoi par e-mail demande un serveur d'envoi, à renseigner dans la configuration.</figcaption></figure>
+</section>
+
+<hr>
+
+<section>
+  <span class="label">Déjà en place</span>
+  <h2>Ce que fait ERxP aujourd'hui</h2>
+  <div class="features" style="margin-bottom:28px;">
+    <div class="feat"><div class="feat-icon" style="background:rgba(37,99,235,.12);">💬</div><h3>Questions en français</h3><p>Texte libre, avec le fil de la conversation pour affiner.</p></div>
+    <div class="feat"><div class="feat-icon" style="background:rgba(37,99,235,.12);">📊</div><h3>Tableaux et graphiques</h3><p>Graphique choisi automatiquement, modifiable en un clic (barres, courbe, camembert). Tous les résultats, page par page.</p></div>
+    <div class="feat"><div class="feat-icon" style="background:rgba(37,99,235,.12);">↔️</div><h3>Comparer deux périodes</h3><p>Une case à cocher, et la même question est rejouée sur l'autre période.</p></div>
+    <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,.12);">🔗</div><h3>Fiches liées à la base</h3><p>Survolez un code (OF, article, tiers, commande, facture…) : la fiche issue de votre base s'ouvre.</p></div>
+    <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,.12);">📍</div><h3>Suivi de dossier</h3><p>« Où en est la commande… ? » : commande, OF, composants, factures, au même endroit.</p></div>
+    <div class="feat"><div class="feat-icon" style="background:rgba(245,158,11,.12);">⭐</div><h3>Favoris par métier</h3><p>Vos questions types enregistrées, ordonnées, avec les colonnes que vous choisissez.</p></div>
+    <div class="feat"><div class="feat-icon" style="background:rgba(245,158,11,.12);">💡</div><h3>Commentaire</h3><p>Une phrase sous le résultat qui dit ce que montrent les chiffres. Désactivable.</p></div>
+    <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,.12);">📱</div><h3>Tablette et téléphone</h3><p>Interface adaptée au petit écran, mêmes fonctions.</p></div>
+  </div>
+  <figure class="fig"><div class="duo"><img class="shot pc" src="images/captures/pc-fiche.jpg" width="1400" height="449" alt="Fiche d'un article sur ordinateur" loading="lazy" tabindex="0"><img class="shot tel" src="images/captures/tel-fiche.jpg" width="600" height="1299" alt="Fiche d'un article sur téléphone" loading="lazy" tabindex="0"></div><figcaption>Fiche d'un article : famille, stock et minimum, coût, fournisseur, délai d'approvisionnement.</figcaption></figure>
+  <figure class="fig"><div class="duo"><img class="shot pc" src="images/captures/pc-graphique.jpg" width="1400" height="1103" alt="Choix du type de graphique sur ordinateur" loading="lazy" tabindex="0"><img class="shot tel" src="images/captures/tel-graphique.jpg" width="600" height="1299" alt="Choix du type de graphique sur téléphone" loading="lazy" tabindex="0"></div><figcaption>Courbe, barres ou camembert, en un clic.</figcaption></figure>
+</section>
+
+<hr>
+
+<section>
+  <span class="label">Personnalisation</span>
+  <h2>ERxP parle le langage de votre entreprise</h2>
+  <p class="lead">Chaque ERP et chaque entreprise a ses mots : ce qu'est une commande « en retard », un client « silencieux », du stock « dormant ». <strong>La mise en place consiste à apprendre ce vocabulaire à ERxP</strong>, pas à refondre quoi que ce soit.</p>
+  <div class="args">
+    <div class="arg"><h3><b>·</b>Vos règles métier</h3><p>Vos définitions (retard de paiement, argent qui dort, palmarès…) sont écrites une fois et reprises dans toutes les réponses.</p></div>
+    <div class="arg"><h3><b>·</b>Vos questions types</h3><p>Un jeu de questions par métier (direction, commercial, production, achats), construit avec vos utilisateurs.</p></div>
+    <div class="arg"><h3><b>·</b>Vos rapports, à votre image</h3><p>En-tête, palette de couleurs, mise en page, destinataires et rythme d'envoi propres à chaque rapport.</p></div>
+    <div class="arg"><h3><b>·</b>Vos colonnes</h3><p>Quelles colonnes afficher, dans quel ordre ; et, si vous le décidez, quels petits libellés peuvent se corriger depuis le tableau (avec confirmation).</p></div>
+    <div class="arg"><h3><b>·</b>Votre base, votre modèle</h3><p>Connexion à la base de l'ERP (ODBC ou connecteur dédié) ; modèle de langage en ligne ou sur vos machines, au choix.</p></div>
+    <div class="arg"><h3><b>·</b>Des corrections qui comptent</h3><p>Une réponse jugée fausse est signalée, corrigée une fois, et la correction sert ensuite à tout le monde.</p></div>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <span class="label">Vos données</span>
+  <h2>Ce qui reste chez vous, ce qui sort</h2>
+  <div class="honnete">
+    <strong>Votre base reste dans votre réseau</strong> : ERxP la lit en lecture seule, rien n'est copié ailleurs. <strong>Ce qui part vers le modèle de langage</strong> : votre question et la structure de la base (noms de tables et de colonnes, vos notes métier), et, pour le commentaire sous la réponse, un petit extrait du résultat (désactivable). <strong>Un fonctionnement entièrement local</strong>, où rien ne quitte vos machines, est en cours de validation.
+  </div>
+</section>
+
+<section>
+  <span class="label">Mise en route</span>
+  <h2>Pas de migration. Pas de projet interminable.</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><h3>Connexion à votre base <span class="lat">lecture seule</span></h3><p>Par ODBC ou par un connecteur dédié, depuis un serveur de votre réseau.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h3>Apprentissage de votre schéma et de votre vocabulaire</h3><p>Les tables utiles, vos définitions métier, vos premières questions types.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h3>Essai avec vos utilisateurs</h3><p>Sur vos vraies questions, avec un ajustement jusqu'à ce que les réponses soient justes. Quelques jours, pas quelques mois.</p></div></div>
+  </div>
+  <div class="roadmap" style="margin-top:22px;">
+    <div class="roadmap-step" style="border: 2px solid rgba(37,99,235,.3);background:rgba(37,99,235,.05);">
+      <div class="rm-num" style="background:rgba(37,99,235,.12);color:var(--accent);">Aujourd'hui</div>
+      <div class="rm-title">Assistant décisionnel</div>
+      <div class="rm-desc">Questions en langage naturel, rapports composés et programmés. Lecture par défaut.</div>
+      <span class="rm-badge" style="background:rgba(37,99,235,.12);color:var(--accent);">✓ En service</span>
+    </div>
+    <div class="roadmap-step">
+      <div class="rm-num" style="background:rgba(245,158,11,.12);color:var(--amber);">Ensuite</div>
+      <div class="rm-title">Assistant opérationnel</div>
+      <div class="rm-desc">Préparation de devis, commandes, OF : l'assistant prépare, l'humain valide.</div>
+      <span class="rm-badge" style="background:rgba(245,158,11,.12);color:var(--amber);">En réflexion</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta-wrap">
+    <span class="label" style="display:block;margin-bottom:16px;">Prochaine étape</span>
+    <h2 style="margin-bottom:14px;">Prêt à tester sur vos données&nbsp;?</h2>
+    <p>Quelques questions sur votre base, et vous voyez vos premières réponses. Sans migration ni formation. Écrivez-moi en message privé sur LinkedIn.</p>
+    <div class="cta-actions">
+      <a href="erxp-technique.html" class="btn-primary">Comment ça marche, en détail &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><a href="erxp-presentation.html" style="color:inherit">Présentation</a> · <a href="erxp-technique.html" style="color:inherit">Fonctionnement technique</a></span>
+  <span>ERxP · Guillaume Mourer · 2026</span>
+</footer>
+<script>
+/* ── Demo data ── */
+const DEMO = {
+ "ca": {
+  "actor": "Direction / DAF",
+  "q": "Chiffre d'affaires des douze derniers mois, mois par mois",
+  "cols": [
+   "Mois",
+   "CA HT (€)"
+  ],
+  "rows": [
+   [
+    "2025-12",
+    450985
+   ],
+   [
+    "2026-01",
+    483779
+   ],
+   [
+    "2026-02",
+    460827
+   ],
+   [
+    "2026-03",
+    593357
+   ],
+   [
+    "2026-04",
+    387830
+   ],
+   [
+    "2026-05",
+    418130
+   ],
+   [
+    "2026-06",
+    573951
+   ],
+   [
+    "2026-07",
+    560621
+   ],
+   [
+    "2026-08",
+    690461
+   ],
+   [
+    "2026-09",
+    471018
+   ],
+   [
+    "2026-10",
+    361433
+   ],
+   [
+    "2026-11",
+    521522
+   ]
+  ],
+  "total": 12,
+  "val": 1,
+  "label": 0,
+  "hint": "Août 2026 est le mois le plus haut (690 461 €), octobre le plus bas (361 433 €)."
+ },
+ "impayes": {
+  "actor": "Direction / DAF",
+  "q": "Qui nous doit le plus d'argent en retard ?",
+  "cols": [
+   "Client",
+   "Dû (€)",
+   "Retard (j)"
+  ],
+  "rows": [
+   [
+    "Prothèses Auralis",
+    51874,
+    64
+   ],
+   [
+    "Biopharm Solenne",
+    40630,
+    69
+   ],
+   [
+    "Transkor Logistique",
+    38281,
+    37
+   ],
+   [
+    "Steriform Médical",
+    20049,
+    8
+   ],
+   [
+    "Aérotech Helvane",
+    17893,
+    38
+   ],
+   [
+    "Roultech Ostral",
+    15748,
+    72
+   ]
+  ],
+  "total": 16,
+  "val": 1,
+  "label": 0,
+  "hint": "Prothèses Auralis doit 51 874 €, avec 64 jours de retard."
+ },
+ "silencieux": {
+  "actor": "Commercial",
+  "q": "Quels gros clients n'ont plus commandé depuis deux mois ?",
+  "cols": [
+   "Client",
+   "Dernière commande",
+   "Sur 12 mois (€)"
+  ],
+  "rows": [
+   [
+    "Ferrovia Reichstal",
+    "2026-09-01",
+    315805
+   ],
+   [
+    "Aérotech Helvane",
+    "2026-08-20",
+    179805
+   ],
+   [
+    "Transmissions Gearvia",
+    "2026-08-22",
+    101343
+   ],
+   [
+    "Autonova Pièces",
+    "2026-08-13",
+    66260
+   ],
+   [
+    "Procédés Dervaux",
+    "2026-09-17",
+    36184
+   ]
+  ],
+  "total": 5,
+  "val": 2,
+  "label": 0,
+  "hint": "Ferrovia Reichstal pèse 315 805 € sur 12 mois et n'a rien commandé depuis le 01/09/2026."
+ },
+ "podium": {
+  "actor": "Commercial",
+  "q": "Palmarès des commerciaux cette année",
+  "cols": [
+   "Commercial",
+   "Commandes (€)"
+  ],
+  "rows": [
+   [
+    "Raphaël Martin",
+    1522390
+   ],
+   [
+    "Aurélie Schmitt",
+    688675
+   ],
+   [
+    "Julie Fischer",
+    676235
+   ],
+   [
+    "Patricia Klein",
+    670192
+   ],
+   [
+    "Sandrine Roth",
+    622819
+   ],
+   [
+    "Christophe Lefebvre",
+    556164
+   ]
+  ],
+  "total": 8,
+  "val": 1,
+  "label": 0,
+  "hint": "Raphaël Martin totalise 1 522 390 €, plus du double du suivant."
+ },
+ "bloquants": {
+  "actor": "Production",
+  "q": "Quels composants manquants bloquent le plus d'ordres de fabrication ?",
+  "cols": [
+   "Composant",
+   "OF touchés",
+   "Manque",
+   "Appro (j)"
+  ],
+  "rows": [
+   [
+    "Palier UCF208 v2",
+    12,
+    344,
+    7
+   ],
+   [
+    "Pièce tournée PT-25",
+    8,
+    479,
+    14
+   ],
+   [
+    "Écrou M6 HU inox v4",
+    8,
+    452,
+    27
+   ],
+   [
+    "Foret HSS D6 v2",
+    8,
+    297,
+    39
+   ],
+   [
+    "Tôle galva 1.5mm 1000x2000",
+    7,
+    231,
+    32
+   ],
+   [
+    "Écrou M6 HU inox",
+    7,
+    223,
+    37
+   ]
+  ],
+  "total": 65,
+  "val": 1,
+  "label": 0,
+  "hint": "Le palier UCF208 v2 bloque à lui seul 12 ordres de fabrication."
+ },
+ "of": {
+  "actor": "Production",
+  "q": "Les ordres de fabrication en retard",
+  "cols": [
+   "N° OF",
+   "Article",
+   "Fin prévue",
+   "Retard (j)"
+  ],
+  "rows": [
+   [
+    "OF000083",
+    "Ensemble soudé ES-100 v2",
+    "2026-10-15",
+    46
+   ],
+   [
+    "OF000174",
+    "Châssis soudé CS-300",
+    "2026-10-16",
+    45
+   ],
+   [
+    "OF100812",
+    "Ensemble soudé ES-200",
+    "2026-10-16",
+    45
+   ],
+   [
+    "OF100803",
+    "Châssis soudé CS-200 v2",
+    "2026-10-23",
+    38
+   ],
+   [
+    "OF100859",
+    "Carter usinage CU-80 v2",
+    "2026-10-25",
+    36
+   ],
+   [
+    "OF000067",
+    "Plaque usinée PU-50",
+    "2026-10-28",
+    33
+   ]
+  ],
+  "total": 13,
+  "val": 3,
+  "label": 0,
+  "hint": "13 ordres de fabrication sont en retard, le plus ancien de 46 jours."
+ },
+ "fournisseurs": {
+  "actor": "Achats & Stock",
+  "q": "Quels fournisseurs livrent le plus en retard ?",
+  "cols": [
+   "Fournisseur",
+   "Réceptions",
+   "En retard (%)",
+   "Retard moyen (j)"
+  ],
+  "rows": [
+   [
+    "Penvern Industrie",
+    42,
+    67,
+    78
+   ],
+   [
+    "Novair Soudage",
+    61,
+    56,
+    6
+   ],
+   [
+    "Radiolys Fournitures",
+    72,
+    50,
+    8
+   ],
+   [
+    "Karstal Materials",
+    75,
+    47,
+    5
+   ],
+   [
+    "Fixations Pro Veltis",
+    76,
+    43,
+    5
+   ],
+   [
+    "Tubes Valcorne",
+    49,
+    43,
+    5
+   ]
+  ],
+  "total": 26,
+  "val": 2,
+  "label": 0,
+  "hint": "Penvern Industrie livre 67 % de ses réceptions en retard, de 78 jours en moyenne."
+ },
+ "dormant": {
+  "actor": "Achats & Stock",
+  "q": "Quels articles n'ont pas bougé depuis six mois ?",
+  "cols": [
+   "Article",
+   "Dernier mouvement",
+   "Immobilisé (€)"
+  ],
+  "rows": [
+   [
+    "Moteur 3kW 1500tr B3 v3",
+    "2026-04-07",
+    6293
+   ],
+   [
+    "Tôle acier 5mm 2000x4000",
+    "2026-04-12",
+    5414
+   ],
+   [
+    "Tube carré 60x60x4 L6m v2",
+    "2025-12-29",
+    5043
+   ],
+   [
+    "Vérin hydraulique D50 C200",
+    "2026-05-15",
+    3698
+   ],
+   [
+    "Cornière inox 30x30x3 L3m v2",
+    "2026-05-07",
+    2836
+   ],
+   [
+    "Fil MIG 0.8mm 15kg v4",
+    "2026-04-19",
+    2671
+   ]
+  ],
+  "total": 15,
+  "val": 2,
+  "label": 0,
+  "hint": "15 articles sans mouvement depuis six mois, soit 34 354 € immobilisés."
+ }
+};
+
+const nf = new Intl.NumberFormat('fr-FR');
+function cell(v, col) {
+  if (typeof v === 'number') return nf.format(v) + (col.includes('(€)') ? ' €' : '');
+  let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+  m = /^(\d{4})-(\d{2})$/.exec(v);
+  return m ? `${m[2]}/${m[1]}` : v;
+}
+function bars(d) {
+  const col = d.cols[d.val], max = Math.max(...d.rows.map(r => r[d.val]));
+  return `<div class="demo-chart"><div style="font-size:11px;color:var(--fg3)">${col}</div>` + d.rows.map(r =>
+    `<div class="hbar"><span>${cell(r[0], d.cols[0])}</span><span><i style="width:${Math.max(1, 100 * r[d.val] / max)}%"></i></span><b>${cell(r[d.val], col)}</b></div>`).join('') + '</div>';
+}
+
+let demoTimer;
+function renderDemo(key) {
+  clearTimeout(demoTimer);
+  const d = DEMO[key];
+  const body = document.getElementById('demo-body');
+  body.innerHTML = `<div class="demo-thinking"><span><i></i><i></i><i></i></span> Exécution sur la base…</div>`;
+  demoTimer = setTimeout(() => {
+    const num = i => typeof d.rows[0][i] === 'number' ? ' class="num"' : '';
+    const ths = d.cols.map((c, i) => `<th${num(i)}>${c}</th>`).join('');
+    const trs = d.rows.map(r => `<tr>${r.map((v, i) => `<td${num(i)}>${cell(v, d.cols[i])}</td>`).join('')}</tr>`).join('');
+    body.innerHTML = `<div class="demo-result">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <span style="font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);border:1px solid var(--border);padding:3px 10px;border-radius:5px;">${d.actor}</span>
+        <span style="font-size:12px;color:var(--fg2);font-style:italic;">${d.q}</span>
+      </div>
+      <div style="overflow-x:auto;"><table class="dtable"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>
+      <div style="font-size:11px;color:var(--fg3);margin-top:6px;">${d.rows.length < d.total ? `${d.rows.length} premières lignes sur ${d.total}` : `${d.total} lignes`}</div>
+      ${bars(d)}
+      <div class="demo-hint">${d.hint}</div>
+    </div>`;
+  }, 700);
+}
+
+
+document.querySelectorAll('.dq').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.dq').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderDemo(btn.dataset.key);
+  });
+});
+(function() {
+  const first = document.querySelector('.dq');
+  if (first) { first.classList.add('active'); renderDemo(first.dataset.key); }
+})();
+
+/* ── Agrandir une capture ── */
+(function() {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'zoom';
+  dlg.innerHTML = '<img alt="">';
+  document.body.appendChild(dlg);
+  const big = dlg.firstChild;
+  const open = el => { big.src = el.src; big.alt = el.alt; dlg.showModal(); };
+  document.querySelectorAll('img.shot').forEach(el => {
+    el.addEventListener('click', () => open(el));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') open(el); });
+  });
+  dlg.addEventListener('click', () => dlg.close());
+})();
+
+</script>
+</body>
+</html>
