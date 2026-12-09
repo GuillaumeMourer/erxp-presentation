@@ -480,7 +480,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
 <section>
   <span class="label">Bases de données</span>
   <h2>N'importe quelle base : ODBC ou connecteur dédié</h2>
-  <p class="lead">Le connecteur générique utilise <strong>ODBC</strong> : toute base qui possède un pilote ODBC (SQL Anywhere, SQL Server, PostgreSQL, MySQL, Oracle…) se branche avec une chaîne de connexion. Pour une base sans ODBC ou avec des besoins particuliers, un <strong>connecteur dédié</strong> se développe.</p>
+  <p class="lead">Le connecteur générique utilise <strong>ODBC</strong> : toute base qui possède un pilote ODBC (SQL Server, PostgreSQL, MySQL, Oracle…) se branche avec une chaîne de connexion. Pour une base sans ODBC ou avec des besoins particuliers, un <strong>connecteur dédié</strong> se développe.</p>
   <ul style="color:var(--fg2);font-size:14px;line-height:1.7;max-width:760px;margin:0 0 18px;padding-left:20px;">
     <li><strong>Où tourne le pilote</strong> : sur le serveur ERxP, ou sur la machine qui héberge la base, atteinte par SSH (cas d'une base sous Windows pilotée depuis un serveur Linux ou macOS).</li>
     <li><strong>Lecture seule</strong> : contrôlée côté serveur (voir plus bas). Un compte de base en lecture seule reste la bonne pratique.</li>
@@ -488,9 +488,9 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
   </ul>
   <table class="t">
     <tr><th>Base</th><th>Accès</th><th>État</th></tr>
-    <tr><td>SQL Anywhere 17</td><td>ODBC (pilote SAP), via SSH</td><td><span class="etat ok">en usage</span> avec une base de test</td></tr>
+    <tr><td>SQL Anywhere 17</td><td>connecteur dédié, ODBC si besoin</td><td><span class="etat ok">en usage</span> avec une base de test</td></tr>
     <tr><td>SQLite</td><td>connecteur dédié</td><td><span class="etat ok">en usage</span> base de démonstration</td></tr>
-    <tr><td>SQL Server, PostgreSQL, MySQL, Oracle…</td><td>ODBC</td><td><span class="etat cours">à qualifier</span> la liaison ODBC est la même ; il reste à adapter la syntaxe et à rejouer les questions types</td></tr>
+    <tr><td>SQL Server, PostgreSQL, MySQL, Oracle…</td><td>ODBC</td><td><span class="etat cours">à adapter</span> la liaison ODBC est la même ; il reste à adapter la syntaxe et à rejouer les questions types</td></tr>
   </table>
 </section>
 
