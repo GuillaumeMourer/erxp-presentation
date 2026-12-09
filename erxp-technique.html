@@ -434,8 +434,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
   <p class="lead">ERxP parle à un modèle par une interface <strong>compatible OpenAI</strong> (chat completions). Il suffit donc de changer l'adresse, la clé et les noms de modèles dans la configuration.</p>
   <table class="t">
     <tr><th>Mode</th><th>Configuration</th><th>À savoir</th></tr>
-    <tr><td>API en ligne</td><td>url du fournisseur (ex. OpenRouter), <code>cle</code> (token), deux modèles : un rapide, un plus puissant pour la reprise</td><td>Mode utilisé aujourd'hui. Aujourd'hui : Claude Haiku 5.5 pour écrire les requêtes et les commentaires, Claude Sonnet 5.5 pour la reprise. La question et la structure de la base partent chez le fournisseur.</td></tr>
-    <tr><td>Modèle local</td><td>url d'un serveur local (Ollama, LM Studio, vLLM…), noms de modèles installés, pas de clé</td><td><span class="etat cours">à valider</span> La connexion est prévue par la configuration ; la qualité des requêtes dépend du modèle et du matériel, et se mesure sur vos questions avant de s'engager.</td></tr>
+    <tr><td>API en ligne</td><td>url du fournisseur (ex. OpenRouter), <code>cle</code> (token), deux modèles : un rapide, un plus puissant pour la reprise</td><td>Appel aux derniers modèles, par liaison chiffrée. Aujourd'hui : Claude Haiku 5.5 pour écrire les requêtes et les commentaires, Claude Sonnet 5.5 pour la reprise. La question et la structure de la base partent chez le fournisseur.</td></tr>
+    <tr><td>Modèle local</td><td>url d'un serveur local (Ollama, LM Studio, vLLM…), noms de modèles installés, pas de clé</td><td>Possible selon le matériel disponible : rien ne quitte vos machines. La qualité des requêtes dépend du modèle et du matériel, et se mesure sur vos questions avant de s'engager.</td></tr>
   </table>
   <div class="honnete"><strong>Banc d'essai prévu</strong> : rejouer le même jeu de questions types sur plusieurs modèles (en ligne et locaux), et comparer taux de requêtes valides, temps de réponse et coût. Ce banc permet de proposer les deux options en connaissance de cause.</div>
 </section>
@@ -498,7 +498,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
     <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,.12);">👁️</div><h3>Rien de caché</h3><p>La requête exécutée est affichée sous chaque réponse.</p></div>
     <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,.12);">🔑</div><h3>Accès protégé</h3><p>Connexion avec les identifiants de la base pour les données sensibles ; liste blanche des destinataires d'e-mails ; fichier de configuration jamais servi.</p></div>
     <div class="feat"><div class="feat-icon" style="background:rgba(245,158,11,.12);">📤</div><h3>Ce qui sort</h3><p>Avec un modèle en ligne : la question, la structure utile de la base et vos notes métier. Pour le commentaire : un extrait du résultat (désactivable). Les données complètes ne partent pas.</p></div>
-    <div class="feat"><div class="feat-icon" style="background:rgba(245,158,11,.12);">🏠</div><h3>Tout en local</h3><p>Avec un modèle local et le commentaire désactivé, rien ne quitte vos machines. <span class="etat cours">en validation</span></p></div>
+    <div class="feat"><div class="feat-icon" style="background:rgba(245,158,11,.12);">🏠</div><h3>Tout en local</h3><p>Possible selon le matériel disponible : avec un modèle local et le commentaire désactivé, rien ne quitte vos machines.</p></div>
     <div class="feat"><div class="feat-icon" style="background:rgba(37,99,235,.12);">🧰</div><h3>Déploiement et accès</h3><p>Application web adaptative (Node.js, React) et deux petits services Python pour le cache sémantique. Sur un serveur de votre réseau ; accès depuis PC, tablette et téléphone, au bureau ou à distance par VPN ou publication sécurisée.</p></div>
   </div>
 </section>
