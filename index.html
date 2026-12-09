@@ -343,6 +343,11 @@ dialog.zoom img { display: block; max-width: 96vw; height: auto; cursor: zoom-ou
 .hbar i { display: block; height: 12px; background: var(--accent); border-radius: 0 3px 3px 0; }
 .hbar b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+.feat.ensemble{grid-column:span 3;background:linear-gradient(rgba(37,99,235,.07),rgba(37,99,235,.07)),var(--bg2);justify-content:center}
+.feat.ensemble h3{font-size:16px;color:var(--accent)}
+.feat.ensemble p{font-size:13px;max-width:560px}
+@media (max-width:700px){.feat.ensemble{grid-column:1/-1}}
+
 dialog.zoom{overflow:hidden;display:flex;align-items:center;justify-content:center}
 dialog.zoom img{max-width:96vw;max-height:92vh;width:auto;height:auto;object-fit:contain}
 
@@ -555,6 +560,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
     <div class="feat"><div class="feat-icon" style="background:rgba(245,158,11,.12);">🗓️</div><h3>Rapports personnalisés et programmables</h3><p>Vos questions deviennent des blocs d'un rapport : chiffres clés, courbes, tableaux, avec vos couleurs. Export PDF, ou envoi automatique à la fréquence que vous voulez.</p></div>
     <div class="feat"><div class="feat-icon" style="background:rgba(245,158,11,.12);">💡</div><h3>Commentaire</h3><p>Une phrase sous le résultat qui dit ce que montrent les chiffres. Désactivable.</p></div>
     <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,.12);">📱</div><h3>Tablette et téléphone</h3><p>Interface adaptée au petit écran, mêmes fonctions.</p></div>
+    <div class="feat ensemble"><div class="feat-icon" style="background:rgba(37,99,235,.14);">🤝</div><h3>Et si on le construisait ensemble ?</h3><p>L'expérience utilisateur est ce qui compte le plus, et les meilleures idées valent bien qu'on s'y attarde. Une demande type, un rapport, une connexion qui manque à votre métier : on la définit avec vous, à partir de vos usages.</p></div>
   </div>
   <figure class="fig"><div class="duo"><img class="shot pc" src="images/captures/pc-fiche.jpg" width="1400" height="449" alt="Fiche d'un article sur ordinateur" loading="lazy" tabindex="0"><img class="shot tel" src="images/captures/tel-fiche.jpg" width="600" height="1299" alt="Fiche d'un article sur téléphone" loading="lazy" tabindex="0"></div><figcaption>Fiche d'un article : famille, stock et minimum, coût, fournisseur, délai d'approvisionnement.</figcaption></figure>
   <figure class="fig"><div class="duo"><img class="shot pc" src="images/captures/pc-graphique.jpg" width="1400" height="1103" alt="Choix du type de graphique sur ordinateur" loading="lazy" tabindex="0"><img class="shot tel" src="images/captures/tel-graphique.jpg" width="600" height="1299" alt="Choix du type de graphique sur téléphone" loading="lazy" tabindex="0"></div><figcaption>Courbe, barres ou camembert, en un clic.</figcaption></figure>

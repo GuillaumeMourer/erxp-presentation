@@ -343,6 +343,11 @@ dialog.zoom img { display: block; max-width: 96vw; height: auto; cursor: zoom-ou
 .hbar i { display: block; height: 12px; background: var(--accent); border-radius: 0 3px 3px 0; }
 .hbar b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+.feat.ensemble{grid-column:span 3;background:linear-gradient(rgba(37,99,235,.07),rgba(37,99,235,.07)),var(--bg2);justify-content:center}
+.feat.ensemble h3{font-size:16px;color:var(--accent)}
+.feat.ensemble p{font-size:13px;max-width:560px}
+@media (max-width:700px){.feat.ensemble{grid-column:1/-1}}
+
 dialog.zoom{overflow:hidden;display:flex;align-items:center;justify-content:center}
 dialog.zoom img{max-width:96vw;max-height:92vh;width:auto;height:auto;object-fit:contain}
 
