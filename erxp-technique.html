@@ -2,7 +2,6 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ERxP — Fonctionnement technique</title>
 <meta name="description" content="Pipeline, modèles de langage (API ou local), connexion à n'importe quelle base par ODBC, configuration et données : comment fonctionne ERxP.">
@@ -430,6 +429,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
   <span class="hero-pill">ERxP · Fonctionnement technique</span>
   <h1 class="hero-title" style="font-size:clamp(2rem,5.5vw,3.4rem)">Comment une question<br><em>devient une réponse</em></h1>
   <p class="hero-sub">Pour les DSI, intégrateurs et curieux : le trajet d'une question, les modèles de langage possibles, les bases accessibles, la configuration et ce qui quitte (ou non) votre réseau.</p>
+  <p class="hero-sub" style="font-size:.95rem;margin-top:-.4rem"><strong>Version de travail</strong> : le fonctionnement est validé, les écrans évoluent encore.</p>
   <div class="hero-tags">
     <span class="tag">Node.js · React</span>
     <span class="tag">Python (ODBC, cache sémantique)</span>
@@ -488,7 +488,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0
   </ul>
   <table class="t">
     <tr><th>Base</th><th>Accès</th><th>État</th></tr>
-    <tr><td>SQL Anywhere (17, 12, 11…)</td><td>connecteur dédié, ODBC si besoin</td><td><span class="etat ok">en usage</span> avec une base de test</td></tr>
+    <tr><td>SQL Anywhere (17, 12, 11…)</td><td>connecteur dédié, ODBC si besoin</td><td><span class="etat ok">en usage</span> avec une base de test · <strong>8,5 ans d'expérience</strong> de l'auteur sur ce SGBD</td></tr>
     <tr><td>SQLite</td><td>connecteur dédié</td><td><span class="etat ok">en usage</span> base de démonstration</td></tr>
     <tr><td>SQL Server, PostgreSQL, MySQL, Oracle…</td><td>ODBC</td><td><span class="etat cours">à adapter</span> la liaison ODBC est la même ; il reste à adapter la syntaxe et à rejouer les questions types</td></tr>
   </table>
